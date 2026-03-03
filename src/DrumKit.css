@@ -1,0 +1,252 @@
+/* Figma design tokens */
+.app {
+  min-height: 100%;
+  background: #dae1d1;
+}
+
+.drumkit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  min-height: 100%;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.waveform {
+  height: 195px;
+  width: 100%;
+  background: #028b5a;
+  border-radius: 8px;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 6px 9px #2d2451;
+  overflow: hidden;
+}
+
+.waveform--triggered {
+  box-shadow: inset 0 0 6px 9px #2d2451, 0 0 20px rgba(2, 139, 90, 0.8);
+}
+
+.waveform__bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 16px 24px;
+}
+
+.waveform__bar {
+  flex: 1;
+  min-width: 4px;
+  max-width: 12px;
+  height: 60%;
+  background: rgba(45, 36, 81, 0.5);
+  border-radius: 2px;
+  transform-origin: bottom;
+  transform: scaleY(0.2);
+  animation: waveform-idle 2.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.06s);
+}
+
+.waveform--triggered .waveform__bar {
+  animation: waveform-pulse 0.6s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.01s);
+}
+
+/* Kick: deep, center-out burst, slow decay */
+.waveform--kick.waveform--triggered .waveform__bar {
+  animation: waveform-kick 0.7s ease-out forwards;
+  animation-delay: calc((var(--i) - 16) * (var(--i) - 16) * 0.0003s);
+}
+
+/* Snare: sharp, all bars hit at once */
+.waveform--snare.waveform--triggered .waveform__bar {
+  animation: waveform-snare 0.4s ease-out forwards;
+  animation-delay: 0s;
+}
+
+/* High tom: left-to-right wave, quick */
+.waveform--tom-hi.waveform--triggered .waveform__bar {
+  animation: waveform-tom 0.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.012s);
+}
+
+/* Low tom: center-out, wider spread, slower */
+.waveform--tom-lo.waveform--triggered .waveform__bar {
+  animation: waveform-tom 0.6s ease-out forwards;
+  animation-delay: calc((var(--i) - 16) * (var(--i) - 16) * 0.00025s);
+}
+
+/* Closed hat: tight, quick burst */
+.waveform--hat-closed.waveform--triggered .waveform__bar {
+  animation: waveform-hat-closed 0.35s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.008s);
+}
+
+/* Open hat: wider spread, longer decay */
+.waveform--hat-open.waveform--triggered .waveform__bar {
+  animation: waveform-hat-open 0.55s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.015s);
+}
+
+@keyframes waveform-pulse {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.7;
+  }
+  15% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes waveform-kick {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0.6;
+  }
+  10% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes waveform-snare {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.8;
+  }
+  5% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.25);
+    opacity: 0.6;
+  }
+}
+
+@keyframes waveform-tom {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.7;
+  }
+  20% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes waveform-hat-closed {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.7;
+  }
+  8% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes waveform-hat-open {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.6;
+  }
+  15% {
+    transform: scaleY(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.2);
+    opacity: 0.5;
+  }
+}
+
+@keyframes waveform-idle {
+  0%, 100% {
+    transform: scaleY(0.2);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+
+.instrument-pads {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  width: 100%;
+  background: #7d6e78;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.instrument-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.instrument-row label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: normal;
+  color: white;
+  margin: 0;
+}
+
+.pad-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.drum-pad {
+  width: 164px;
+  height: 164px;
+  background: #9aabbd;
+  border-radius: 5px;
+  box-shadow: 8px -4px 4px 0 rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+}
+
+.drum-pad:hover {
+  background: #a8b9cb;
+}
+
+.drum-pad:active,
+.drum-pad.pressed {
+  transform: scale(0.97);
+  box-shadow: 4px -2px 2px 0 rgba(0, 0, 0, 0.3);
+  background: #8a9bad;
+}
